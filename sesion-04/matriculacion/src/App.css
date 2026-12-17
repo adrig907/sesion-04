@@ -1,0 +1,17 @@
+.App {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.programs {
+  margin-bottom: 1rem;
+}
+
+.ulEnrol {
+  list-style: none;
+  padding: 0;
+}
+
+.radioSel {
+  margin-left: 1rem;
+}

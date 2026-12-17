@@ -1,0 +1,40 @@
+.enrolForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 320px;
+  margin: 1rem auto;
+  padding: 1rem 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.enrolForm h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.enrolForm label {
+  font-weight: 500;
+}
+
+.enrolForm input[type='text'] {
+  padding: 0.4rem;
+}
+
+.enrolForm input[type='submit'],
+.enrolForm button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #2b6f80;
+  border-radius: 4px;
+  background: #3d8fa3;
+  color: #fff;
+  cursor: pointer;
+}
+
+.message {
+  color: green;
+  font-style: italic;
+}
