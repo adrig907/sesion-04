@@ -18,6 +18,14 @@ function App() {
     }
   };
 
+  const handleStudentRemoved = (removed: Student): void => {
+    if (removed.program === 'UG') {
+      setUGEnrolments((n) => n - 1);
+    } else {
+      setPGEnrolments((n) => n - 1);
+    }
+  };
+
   const handleChangeProgram = (event: FormEvent<HTMLLIElement>) => {
     setProgram((event.target as HTMLInputElement).value);
   };
@@ -45,7 +53,7 @@ function App() {
         onChangeEnrolments={handleChangeEnrolments}
         onStudentChanged={setStudent}
       />
-      <EnrolList student={student} />
+      <EnrolList student={student} onStudentRemoved={handleStudentRemoved} />
     </div>
   );
 }
