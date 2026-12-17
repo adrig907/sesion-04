@@ -1,10 +1,12 @@
 import { useRef, useState, type FormEvent } from 'react';
+import type { Student } from '../../entities/Student';
 import './EnrolmentForm.css';
 
 interface EnrolmentFormProps {
   chosenProgram: string;
   currentEnrolments: number;
   onChangeEnrolments: (updateEnrolments: number) => void;
+  onStudentChanged: (student: Student) => void;
 }
 
 function EnrolmentForm(props: EnrolmentFormProps) {
@@ -17,6 +19,13 @@ function EnrolmentForm(props: EnrolmentFormProps) {
     event.preventDefault();
     setWelcomeMessage(`Bienvenido/a ${firstName} ${lastName}`);
     props.onChangeEnrolments(props.currentEnrolments + 1);
+    // El id se queda vacío: así sabremos luego si se inserta o se edita
+    const student: Student = {
+      firstName: firstName,
+      lastName: lastName,
+      program: props.chosenProgram,
+    };
+    props.onStudentChanged(student);
     event.currentTarget.reset(); // vaciamos el formulario
     nameInputRef.current?.focus(); // cursor en el campo fname
   };

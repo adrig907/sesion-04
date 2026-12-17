@@ -1,11 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import './App.css';
 import EnrolmentForm from './components/EnrolmentForm/EnrolmentForm';
+import EnrolList from './components/EnrolList/EnrolList';
+import type { Student } from './entities/Student';
 
 function App() {
   const [program, setProgram] = useState('UG');
   const [ugEnrolments, setUGEnrolments] = useState(0);
   const [pgEnrolments, setPGEnrolments] = useState(0);
+  const [student, setStudent] = useState<Student>();
 
   const handleChangeEnrolments = (updateEnrolments: number) => {
     if (program === 'UG') {
@@ -40,7 +43,9 @@ function App() {
         chosenProgram={program}
         currentEnrolments={selectedEnrolments()}
         onChangeEnrolments={handleChangeEnrolments}
+        onStudentChanged={setStudent}
       />
+      <EnrolList student={student} />
     </div>
   );
 }
