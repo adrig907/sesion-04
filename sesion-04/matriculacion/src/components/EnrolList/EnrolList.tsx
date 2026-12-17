@@ -16,20 +16,29 @@ import './EnrolList.css';
 interface EnrolListProps {
   student?: Student;
   onStudentRemoved: (student: Student) => void;
+  onStudentEditing: (student: Student) => void;
 }
 
 function EnrolList(props: EnrolListProps) {
   const [items, setItems] = useState<Student[]>([]);
 
   useEffect(() => {
-    if (props.student && props.student.id === undefined) {
-      const student: Student = { ...props.student, id: crypto.randomUUID() };
-      setItems((prev) => [...prev, student]);
+    if (props.student) {
+      const editado = props.student;
+      if (editado.id === undefined) {
+        // alta: añadimos con un id nuevo
+        const student: Student = { ...editado, id: crypto.randomUUID() };
+        setItems((prev) => [...prev, student]);
+      } else {
+        // edición: reemplazamos el estudiante sin modificar la lista anterior
+        setItems((prev) => prev.map((s) => (s.id === editado.id ? editado : s)));
+      }
     }
   }, [props.student]);
 
-  // De momento vacío: se completa en la etapa de edición
-  const handleEdit = (_item: Student) => {};
+  const handleEdit = (item: Student) => {
+    props.onStudentEditing(item);
+  };
 
   const handleDelete = (item: Student) => {
     setItems((prev) => prev.filter((i) => i.id !== item.id));

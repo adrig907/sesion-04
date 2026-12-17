@@ -9,6 +9,7 @@ function App() {
   const [ugEnrolments, setUGEnrolments] = useState(0);
   const [pgEnrolments, setPGEnrolments] = useState(0);
   const [student, setStudent] = useState<Student>();
+  const [editingStudent, setEditingStudent] = useState<Student>();
 
   const handleChangeEnrolments = (updateEnrolments: number) => {
     if (program === 'UG') {
@@ -52,8 +53,15 @@ function App() {
         currentEnrolments={selectedEnrolments()}
         onChangeEnrolments={handleChangeEnrolments}
         onStudentChanged={setStudent}
+        editingStudent={editingStudent}
       />
-      <EnrolList student={student} onStudentRemoved={handleStudentRemoved} />
+      <EnrolList
+        student={student}
+        onStudentRemoved={handleStudentRemoved}
+        // Copia nueva en cada clic: así el efecto del formulario se vuelve a
+        // ejecutar aunque se edite dos veces el mismo estudiante (p. ej. tras Cancelar)
+        onStudentEditing={(s) => setEditingStudent({ ...s })}
+      />
     </div>
   );
 }
